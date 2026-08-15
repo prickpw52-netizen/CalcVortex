@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>เครื่องคิดเลข | CalcVortex</title><link rel="stylesheet" href="style.css"></head>
+<body><main><h1>เครื่องคิดเลข</h1>
+<div class="calculator"><input id="display" readonly>
+<div class="keys">
+<button onclick="clearDisplay()">AC</button><button onclick="backspace()">⌫</button><button onclick="add('%')">%</button><button onclick="add('/')">÷</button>
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button onclick="add('*')">×</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button onclick="add('-')">−</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button onclick="add('+')">+</button>
+<button onclick="add('0')">0</button><button onclick="add('.')">.</button><button class="equal" onclick="calculate()">=</button>
+</div></div>
+<a class="back" href="index.html">← กลับหน้าแรก</a></main>
+<script>
+const d=document.getElementById('display');
+function add(x){d.value+=x}
+function clearDisplay(){d.value=''}
+function backspace(){d.value=d.value.slice(0,-1)}
+function calculate(){try{d.value=Function('"use strict";return ('+d.value.replace(/%/g,'/100')+')')()}catch(e){d.value='Error'}}
+</script></body></html>
